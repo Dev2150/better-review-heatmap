@@ -110,6 +110,7 @@ class StatsType(Enum):
     streak = 0
     percentage = 1
     cards = 2
+    time = 3
 
 
 class StatsEntry(NamedTuple):
@@ -121,6 +122,11 @@ class StatsEntryStreak(StatsEntry):
     value: int
     type: StatsType = StatsType.streak
 
+
+
+class StatsEntryTime(StatsEntry):
+    value: int
+    type: StatsType = StatsType.time
 
 class StatsEntryPercentage(StatsEntry):
     value: int
@@ -137,6 +143,7 @@ class StatsReport(NamedTuple):
     streak_cur: StatsEntryStreak
     pct_days_active: StatsEntryPercentage
     activity_daily_avg: StatsEntryCards
+    time_daily_avg: StatsEntryTime = StatsEntryTime(value=0)
 
 
 class ActivityReport(NamedTuple):
@@ -317,6 +324,11 @@ FROM (
         # Stats: average count on days with activity
         avg_cur = int(round(total / max(days_learned, 1)))
 
+        total_time_ms = sum(
+            (review_time or {}).get(timestamp, 0) for timestamp, _ in history
+        )
+        avg_time_sec = int(round(total_time_ms / 1000 / max(days_learned, 1)))
+
         # Stats: percentage of days with activity
         #
         # NOTE: days_total is based on first recorded revlog entry, i.e. it is
@@ -350,6 +362,7 @@ FROM (
                 streak_cur=StatsEntryStreak(value=streak_cur),
                 pct_days_active=StatsEntryPercentage(value=pdays),
                 activity_daily_avg=StatsEntryCards(value=avg_cur),
+                time_daily_avg=StatsEntryTime(value=avg_time_sec),
             ),
             review_time=review_time or {},
             review_durations=review_durations,

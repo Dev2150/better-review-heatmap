@@ -142,6 +142,15 @@ class HeatmapRenderer:
             unit=None,
         ),
         StatsType.cards: _StatsVisual(levels=None, unit="card"),
+        StatsType.time: _StatsVisual(
+            levels=list(
+                zip(
+                    (0, 300, 600, 900, 1200, 1800, 2700, 3600, 5400, 7200),
+                    _css_colors,
+                )
+            ),
+            unit=None,
+        ),
     }
 
     _dynamic_legend_factors: Tuple[float, ...] = (
@@ -509,8 +518,11 @@ class HeatmapRenderer:
                 if value <= threshold:
                     break
 
-            unit = stat_format.unit
-            label = self._maybe_pluralize(value, unit) if unit else str(value)
+            if stats_entry.type == StatsType.time:
+                label = self._format_duration(value)
+            else:
+                unit = stat_format.unit
+                label = self._maybe_pluralize(value, unit) if unit else str(value)
 
             format_dict["class_" + name] = css_class
             format_dict["text_" + name] = label
@@ -544,6 +556,16 @@ class HeatmapRenderer:
     @staticmethod
     def _maybe_pluralize(count: float, term: str) -> str:
         return "{} {}{}".format(str(count), term, "s" if abs(count) > 1 else "")
+
+    @staticmethod
+    def _format_duration(seconds: int) -> str:
+        if seconds < 60:
+            return f"{seconds}s"
+        minutes, secs = divmod(seconds, 60)
+        if minutes < 60:
+            return f"{minutes}m {secs:02d}s" if secs else f"{minutes}m"
+        hours, minutes = divmod(minutes, 60)
+        return f"{hours}h {minutes:02d}m"
 
     def _save_current_perf(self, activity_report: ActivityReport):
         """
