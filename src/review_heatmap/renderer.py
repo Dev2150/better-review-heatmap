@@ -67,6 +67,7 @@ from .metrics import (
     ADAPTIVE_FACTORS,
 )
 from .web_content import (
+    CSS_BOTH_STATS,
     CSS_DISABLE_HEATMAP,
     CSS_DISABLE_STATS,
     CSS_MODE_PREFIX,
@@ -227,8 +228,10 @@ class HeatmapRenderer:
                 first_report = self._reporter._get_activity(sorted(first_reviews.items()))
                 first_stats = self._generate_stats_elm(first_report, first_legend, first_reviews=True)
             else:
-                first_stats = '<div class="streak">No first reviews in the included history.</div>'
+                first_stats = '<div class="streak rh-theme-ice">No first reviews in the included history.</div>'
             stats += '<div class="rh-new-card-stats">' + first_stats + '</div>'
+            if prefs.get("show_both_stats", False):
+                classes.append(CSS_BOTH_STATS)
         else:
             stats = ""
             classes.append(CSS_DISABLE_STATS)
@@ -501,7 +504,20 @@ class HeatmapRenderer:
 
         conf = self._config["synced"]
         use_baseline = metric_name(conf) != "reviews" and conf.get("activity_scale") == "baseline"
-        format_dict: Dict[str, str] = {"theme_class": " rh-theme-lime" if use_baseline else ""}
+        if first_reviews:
+            theme_class = ""
+        elif use_baseline:
+            theme_class = " rh-theme-lime"
+        else:
+            theme_class = f" rh-theme-{conf['colors']}"
+        format_dict: Dict[str, str] = {"theme_class": theme_class}
+        if not first_reviews:
+            format_dict["title_time_daily_avg"] = (
+                "Average review time across all days (including missed days)"
+                if self._config["profile"].get("time_avg_include_missed", False)
+                else "Average review time on active days"
+            )
+
         stats_entry: StatsEntry
 
         for name, stats_entry in data.stats._asdict().items():

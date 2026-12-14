@@ -98,6 +98,8 @@ config_defaults: Dict[str, Dict] = {
     "profile": {
         "display": {"deckbrowser": True, "overview": True, "stats": True},
         "statsvis": True,
+        "show_both_stats": False,
+        "time_avg_include_missed": False,
         "show_today_progress": True,
         "hotkeys": {},
         "time_notice_seen": False,
@@ -132,7 +134,10 @@ def ensure_activity_defaults(manager: ConfigManager) -> Set[str]:
                     "activity_baselines", "custom_time_weight", "fsrs_calibration",
                     "concentration_calibration",
                     "activity_reference_reminders_dismissed")),
-        ("profile", ("time_notice_seen", "show_today_progress", "mouse_hint_days")),
+        ("profile", (
+                "time_notice_seen", "show_today_progress", "mouse_hint_days",
+                "show_both_stats", "time_avg_include_missed",
+        )),
     ):
         values = manager[storage]
         changed = False

@@ -157,6 +157,14 @@ class ActivityReport(NamedTuple):
     review_durations: Optional[Dict[int, List[Tuple]]] = None
     first_reviews: Optional[Dict[int, int]] = None
 
+    @property
+    def _time_avg_include_missed(self) -> bool:
+        try:
+            profile = self._config["profile"]
+        except Exception:
+            return False
+        return bool(profile.get("time_avg_include_missed", False))
+
 
 class ActivityReporter:
     def __init__(self, col: "Collection", config: ConfigManager):
@@ -327,7 +335,6 @@ FROM (
         total_time_ms = sum(
             (review_time or {}).get(timestamp, 0) for timestamp, _ in history
         )
-        avg_time_sec = int(round(total_time_ms / 1000 / max(days_learned, 1)))
 
         # Stats: percentage of days with activity
         #
@@ -343,6 +350,15 @@ FROM (
             pdays = 100  # review history only extends to yesterday
         else:
             pdays = int(round((days_learned / days_total) * 100))
+
+        try:
+            include_missed_time = bool(
+                self._config["profile"].get("time_avg_include_missed", False)
+            )
+        except Exception:
+            include_missed_time = False
+        time_days = max(days_total, 1) if include_missed_time else max(days_learned, 1)
+        avg_time_sec = int(round(total_time_ms / 1000 / time_days))
 
         # Compose activity data
         activity_dict: Dict[int, int] = dict(history + (forecast or []))

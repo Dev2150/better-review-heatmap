@@ -39,7 +39,7 @@ from datetime import datetime, timezone
 from typing import Optional
 
 from aqt.qt import (
-    QAction, QApplication, QComboBox, QDate, QDateEdit, QDialog, QDialogButtonBox,
+    QAction, QApplication, QCheckBox, QComboBox, QDate, QDateEdit, QDialog, QDialogButtonBox,
     QDoubleSpinBox, QFormLayout,
     QGroupBox, QHBoxLayout, QLabel, QPushButton, QSize, QTimer, QToolButton, QVBoxLayout, QWidget,
 )
@@ -318,6 +318,8 @@ class RevHmOptions(OptionsDialog):
         ("form.cbHmDeck", (("value", {"dataPath": "profile/display/overview"}),)),
         ("form.cbHmStats", (("value", {"dataPath": "profile/display/stats"}),)),
         ("form.cbStreakAll", (("value", {"dataPath": "profile/statsvis"}),)),
+        ("cbBothStats", (("value", {"dataPath": "profile/show_both_stats"}),)),
+        ("cbTimeAvgMissed", (("value", {"dataPath": "profile/time_avg_include_missed"}),)),
         ("form.spinLimHist", (("value", {"dataPath": "synced/limhist"}),)),
         ("form.spinLimFcst", (("value", {"dataPath": "synced/limfcst"}),)),
         (
@@ -378,6 +380,7 @@ class RevHmOptions(OptionsDialog):
 
     def _setupUI(self):
         super(RevHmOptions, self)._setupUI()
+        self._setupStreakOptions()
         self._setupActivityTab()
         self._setupChangelogTab()
         self._setupCalibrationTab()
@@ -518,6 +521,25 @@ class RevHmOptions(OptionsDialog):
                     self.changelogBrowser.setHtml(html)
                 except ImportError:
                     self.changelogBrowser.setPlainText(md_text)
+
+    def _setupStreakOptions(self):
+        self.cbBothStats = QCheckBox(
+            "Show review and new card stats in two rows", self.form.groupBox_4
+        )
+        self.cbBothStats.setToolTip(
+            "Displays both the review stats row (Daily average) and the new card "
+            "stats row (New cards/day) one under the other."
+        )
+        self.form.verticalLayout_4.addWidget(self.cbBothStats)
+
+        self.cbTimeAvgMissed = QCheckBox(
+            "Include missed days in daily average time", self.form.groupBox_4
+        )
+        self.cbTimeAvgMissed.setToolTip(
+            "Divides total review time by all days since your first included review "
+            "instead of only active days."
+        )
+        self.form.verticalLayout_4.addWidget(self.cbTimeAvgMissed)
 
     def _refreshActivitySettings(self, *args):
         if not self._activity_ready:

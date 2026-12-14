@@ -37,6 +37,7 @@ from .libaddon.platform import MODULE_ADDON, PLATFORM
 
 CSS_DISABLE_HEATMAP = "rh-disable-heatmap"
 CSS_DISABLE_STATS = "rh-disable-stats"
+CSS_BOTH_STATS = "rh-both-stats"
 CSS_PLATFORM_PREFIX = "rh-platform"
 CSS_MODE_PREFIX = "rh-mode"
 CSS_THEME_PREFIX = "rh-theme"
@@ -109,7 +110,7 @@ HTML_STREAK: str = """
     <span title="Average reviews on active days"
         class="sstats {class_activity_daily_avg}">{text_activity_daily_avg}</span>
     <span class="streak-info">Daily time:</span>
-    <span title="Average review time on active days"
+    <span title="{title_time_daily_avg}"
         class="sstats {class_time_daily_avg}">{text_time_daily_avg}</span>
     <span class="streak-info">Days learned:</span>
     <span title="Percentage of days with review activity over entire review history"
@@ -128,7 +129,7 @@ No activity data to show (<span class="linkspan" onclick='pycmd("revhm_opts");'>
 """
 
 HTML_NEW_CARD_STREAK: str = """
-<div class="streak">
+<div class="streak rh-theme-ice">
     <span class="streak-info">New cards/day:</span>
     <span class="sstats {class_activity_daily_avg}">{text_activity_daily_avg}</span>
     <span class="streak-info">Days with new cards:</span>

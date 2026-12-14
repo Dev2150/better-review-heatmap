@@ -431,6 +431,11 @@ License: GNU AGPLv3 <https://www.gnu.org/licenses/agpl.html>
 .rh-container.rh-new-cards .rh-new-card-stats {
     display: block;
 }
+.rh-container.rh-both-stats .rh-review-stats,
+.rh-container.rh-both-stats .rh-new-card-stats {
+    display: block;
+}
+
 .hm-settings-row {
     grid-column: 1 / -1;
     display: flex;
@@ -537,8 +542,8 @@ select.hm-sel:active, select.hm-sel:focus {
 
 /* FORECAST RECT COLORS */
 /*
-- same for every theme 
-- reverse order because of negative value workaround 
+- same for every theme
+- reverse order because of negative value workaround
 */
 .cal-heatmap-container .q1{fill: #525252}
 .cal-heatmap-container .q2{fill: #616161}
@@ -663,7 +668,7 @@ select.hm-sel:active, select.hm-sel:focus {
 
 /* Platform-specific adjustments / workarounds */
 /* ################################################################### */
-`;var I={lime:["#d6e685","#bddb7a","#a4d06f","#8cc665","#74ba58","#5cae4c","#44a340","#378f36","#2a7b2c","#1e6823"],olive:["#dae289","#bbd179","#9cc069","#8ab45d","#78a851","#669d45","#648b3f","#637939","#4f6e30","#3b6427"],ice:["#a8d5f6","#95c8f3","#82bbf0","#70afee","#5da2eb","#4a95e8","#3889e6","#257ce3","#126fe0","#0063de"],magenta:["#fde0dd","#fcc5c0","#fa9fb5","#f768a1","#ea4e9c","#dd3497","#ae017e","#7a0177","#610070","#49006a"],flame:["#ffeda0","#fed976","#feb24c","#fd8d3c","#fc6d33","#fc4e2a","#e31a1c","#d00d21","#bd0026","#800026"]};function W(e){let t=(I[e]||I.lime)[4];return[1,3,5].map(n=>parseInt(t.slice(n,n+2),16)).join(", ")}function ee(){return Object.entries(I).map(([e,t])=>[!1,!0].map(n=>{let r=`${n?".night_mode ":""}.rh-theme-${e}`;return(n?[...t].reverse():t).map((s,i)=>{let a=i+11,l=e==="lime"?`,${n?".night_mode ":""}.rh-container .streak.rh-theme-lime .rh-col${a}`:"";return`${r} .cal-heatmap-container .q${a}{fill:${s}}
+`;var I={lime:["#d6e685","#bddb7a","#a4d06f","#8cc665","#74ba58","#5cae4c","#44a340","#378f36","#2a7b2c","#1e6823"],olive:["#dae289","#bbd179","#9cc069","#8ab45d","#78a851","#669d45","#648b3f","#637939","#4f6e30","#3b6427"],ice:["#a8d5f6","#95c8f3","#82bbf0","#70afee","#5da2eb","#4a95e8","#3889e6","#257ce3","#126fe0","#0063de"],magenta:["#fde0dd","#fcc5c0","#fa9fb5","#f768a1","#ea4e9c","#dd3497","#ae017e","#7a0177","#610070","#49006a"],flame:["#ffeda0","#fed976","#feb24c","#fd8d3c","#fc6d33","#fc4e2a","#e31a1c","#d00d21","#bd0026","#800026"]};function W(e){let t=(I[e]||I.lime)[4];return[1,3,5].map(n=>parseInt(t.slice(n,n+2),16)).join(", ")}function ee(){return Object.entries(I).map(([e,t])=>[!1,!0].map(n=>{let r=`${n?".night_mode ":""}.rh-theme-${e}`;return(n?[...t].reverse():t).map((s,i)=>{let a=i+11,l=`,${n?".night_mode ":""}.rh-container .streak.rh-theme-${e} .rh-col${a}`;return`${r} .cal-heatmap-container .q${a}{fill:${s}}
 ${r} .rh-col${a}${l}{color:${s}}`}).join(`
 `)}).join(`
 `)).join(`
